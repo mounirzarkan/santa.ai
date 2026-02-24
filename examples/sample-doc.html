@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Project Overview</title>
+</head>
+<body>
+  <h1>Mobile Push Notification System</h1>
+
+  <h2>System Overview</h2>
+  <p>
+    This document describes the architecture and implementation of the push notification system.
+    It covers all components involved in delivering push notifications to users.
+  </p>
+
+  <blockquote>
+    <strong>Important:</strong> All push notification flows must go through the Salesforce SFMC platform.
+  </blockquote>
+
+  <h2>Architecture Components</h2>
+  <p>The system consists of six main components:</p>
+  <ul>
+    <li><strong>Mobile Application</strong> – iOS and Android app with MobilePush SDK</li>
+    <li><strong>SFMC Engagement</strong> – Salesforce orchestration platform</li>
+    <li><strong>Device Registration</strong> – Stores device tokens and user mapping</li>
+    <li><strong>APNs / FCM</strong> – Apple and Google delivery gateways</li>
+    <li><strong>Analytics Backend</strong> – Tracks delivery and engagement metrics</li>
+    <li><strong>User Management</strong> – Contact database and segmentation</li>
+  </ul>
+
+  <h2>Data Flow</h2>
+  <p>The notification delivery follows this sequence:</p>
+  <ol>
+    <li>User installs app and grants notification permission</li>
+    <li>SDK registers device with SFMC and obtains device token</li>
+    <li>Journey Builder is triggered based on user actions</li>
+    <li>Notification payload is composed and sent to APNs/FCM</li>
+    <li>Device receives and displays notification</li>
+    <li>User interaction is reported back to analytics</li>
+  </ol>
+
+  <h2>Implementation Timeline</h2>
+  <table border="1">
+    <thead>
+      <tr>
+        <th>Phase</th>
+        <th>Duration</th>
+        <th>Deliverables</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Phase 1: Setup</strong></td>
+        <td>2 weeks</td>
+        <td>SFMC configuration, SDK integration, test builds</td>
+      </tr>
+      <tr>
+        <td><strong>Phase 2: Testing</strong></td>
+        <td>3 weeks</td>
+        <td>QA cycles, user acceptance testing, bug fixes</td>
+      </tr>
+      <tr>
+        <td><strong>Phase 3: Launch</strong></td>
+        <td>1 week</td>
+        <td>Production deployment, monitoring, documentation</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Key Risks</h2>
+  <ul>
+    <li>SDK compatibility issues with older iOS/Android versions</li>
+    <li>APNs/FCM rate limiting and throttling</li>
+    <li>User opt-out management and compliance</li>
+    <li>Analytics accuracy and attribution</li>
+  </ul>
+
+  <h2>Contact & Support</h2>
+  <p>
+    For questions or issues, contact the mobile engineering team:
+    <strong>mobile-team@company.com</strong>
+  </p>
+</body>
+</html>
